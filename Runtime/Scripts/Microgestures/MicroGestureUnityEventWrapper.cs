@@ -27,7 +27,7 @@ namespace Oculus.Interaction
     /// Wraps a <see cref="OVRMicrogestureEventSource"/> using UnityEvents
     /// so they can be wired in the inspector.
     /// </summary>
-    class MicroGestureUnityEventWrapper : MonoBehaviour
+    public class MicroGestureUnityEventWrapper : MonoBehaviour
     {
         [SerializeField]
         private OVRMicrogestureEventSource _ovrMicrogestureEventSource;

@@ -167,6 +167,11 @@ PrefabInstance:
       propertyPath: _activeStates.Array.size
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 1717001860646768283, guid: 5acb2e77a0806b447b84837d86cd984c,
+        type: 3}
+      propertyPath: _activeState
+      value: 
+      objectReference: {fileID: 2607435855331070426}
     - target: {fileID: 1790302129244402880, guid: 5acb2e77a0806b447b84837d86cd984c,
         type: 3}
       propertyPath: _handSkeletonProvider
@@ -391,6 +396,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 8490127621843306209}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2607435855331070426 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5908026783031351099, guid: dd5c3bd9d99285c4984565b9e3dbfb98,
+    type: 3}
+  m_PrefabInstance: {fileID: 8490127621843306209}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1a03de1aafd166419d7fae7e1017875, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &8213873011652219260 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 301591550520006557, guid: dd5c3bd9d99285c4984565b9e3dbfb98,
