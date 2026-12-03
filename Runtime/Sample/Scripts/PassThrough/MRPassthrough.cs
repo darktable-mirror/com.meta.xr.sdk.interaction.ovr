@@ -164,6 +164,7 @@ namespace Oculus.Interaction.Samples
                 PassThrough.IsPassThroughOn = true;
                 _layer.textureOpacity = 1;
                 _camera.clearFlags = CameraClearFlags.SolidColor;
+                _camera.backgroundColor = Color.clear;
                 foreach (GameObject obj in _objects)
                 {
                     obj.SetActive(false);

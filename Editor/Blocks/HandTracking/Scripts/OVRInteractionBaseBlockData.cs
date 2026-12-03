@@ -63,7 +63,11 @@ namespace Oculus.Interaction.Editor.BuildingBlocks
         protected bool TryGetInteractorBase<T>(string interactorGroupName, out GameObject interactorBaseObject)
             where T : Component
         {
+#if UNITY_6000_4_OR_NEWER
+            var interactorBaseTransform = FindObjectsByType<T>(FindObjectsInactive.Include)
+#else
             var interactorBaseTransform = FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+#endif
                 .FirstOrDefault(component => HasInteractorGroupChild(component, interactorGroupName))?.transform.parent;
             interactorBaseObject = interactorBaseTransform != null ? interactorBaseTransform.gameObject : null;
             return interactorBaseObject != null;

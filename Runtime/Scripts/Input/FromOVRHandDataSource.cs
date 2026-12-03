@@ -110,13 +110,8 @@ namespace Oculus.Interaction.Input
             UpdateConfig();
 
             var globalVersion = OVRRuntimeSettings.GetRuntimeSettings().HandSkeletonVersion;
-#if ISDK_OPENXR_HAND
             UnityEngine.Assertions.Assert.AreEqual(globalVersion, OVRHandSkeletonVersion.OpenXR,
                 $"Hand Skeleton Version in OVRManager must be set to {OVRHandSkeletonVersion.OpenXR}.");
-#else
-            UnityEngine.Assertions.Assert.AreEqual(globalVersion, OVRHandSkeletonVersion.OVR,
-                $"Hand Skeleton Version in OVRManager must be set to {OVRHandSkeletonVersion.OVR}.");
-#endif
             this.EndStart(ref _started);
         }
 
@@ -267,11 +262,10 @@ namespace Oculus.Interaction.Input
                 _handDataAsset.PointerPoseOrigin = PoseOrigin.None;
             }
 
-#if ISDK_OPENXR_HAND
             float scaleFixup = _handDataAsset.HandScale > 0 ?
                 1f / _handDataAsset.HandScale : 0;
 
-            var ovrSkeleton = (_handedness == Handedness.Left)?
+            var ovrSkeleton = (_handedness == Handedness.Left) ?
                 OVRSkeletonData.LeftSkeleton : OVRSkeletonData.RightSkeleton;
             for (int i = 0; i < Constants.NUM_HAND_JOINTS; i++)
             {
@@ -289,20 +283,6 @@ namespace Oculus.Interaction.Input
             HandJointUtils.WristJointPosesToLocalRotations(_handDataAsset.JointPoses,
                 ref _handDataAsset.Joints);
 #pragma warning restore 0618
-#else
-            // Hand joint rotations X axis needs flipping to get to Unity's coordinate system.
-            var bones = poseData.BoneRotations;
-            for (int i = 0; i < bones.Length; i++)
-            {
-                // When using Link in the Unity Editor, the first frame of hand data
-                // sometimes contains bad joint data.
-                _handDataAsset.Joints[i] = float.IsNaN(bones[i].w)
-                    ? Config.HandSkeleton.joints[i].pose.rotation
-                    : bones[i].FromFlippedXQuatf();
-            }
-
-            _handDataAsset.Joints[0] = WristFixupRotation;
-#endif
         }
 
         #region Inject

@@ -136,7 +136,12 @@ namespace Oculus.Interaction.Editor
                 return false;
             }
 
+#if UNITY_6000_4_OR_NEWER
+            OVRHand hand = Object.FindObjectsByType<OVRHand>()
+                 .OrderBy(hand => hand.GetEntityId())
+#else
             OVRHand hand = Object.FindObjectsByType<OVRHand>(FindObjectsSortMode.InstanceID)
+#endif
                  .Where(hand => hand.gameObject.scene == monoBehaviour.gameObject.scene)
                  .FirstOrDefault(hand => hand.GetHand() == ovrHandedness);
 

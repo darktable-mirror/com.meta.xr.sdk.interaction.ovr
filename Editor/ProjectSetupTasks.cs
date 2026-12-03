@@ -36,11 +36,7 @@ namespace Oculus.Interaction.OVR.Editor
         private static void CheckHandSkeletonVersion()
         {
 
-#if ISDK_OPENXR_HAND
             const OVRHandSkeletonVersion handSkeletonVersion = OVRHandSkeletonVersion.OpenXR;
-#else
-            const OVRHandSkeletonVersion handSkeletonVersion = OVRHandSkeletonVersion.OVR;
-#endif
             const OVRProjectSetup.TaskGroup Group = OVRProjectSetup.TaskGroup.Compatibility;
 
             string message = $"When using Interaction SDK with the {handSkeletonVersion} hand skeleton, " +
